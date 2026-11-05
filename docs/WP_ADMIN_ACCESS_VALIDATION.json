@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-04",
+  "method": "Unmodified official wp-admin/includes/plugin.php plus minimal application adapters; no live database or hosting",
+  "core_sources": [
+    {
+      "ref": "6.2",
+      "url": "https://raw.githubusercontent.com/WordPress/WordPress/6.2/wp-admin/includes/plugin.php",
+      "sha256": "b068788e80633ea0866449ec1941b246bbd12c788dfbca3ddbef3636321c238e"
+    },
+    {
+      "ref": "6.8.3",
+      "url": "https://raw.githubusercontent.com/WordPress/WordPress/6.8.3/wp-admin/includes/plugin.php",
+      "sha256": "9ebde20c35a025a7d0258baf1a740193f155c477c3a44d3b6ea4ec1c0bfcbf1a"
+    },
+    {
+      "ref": "master",
+      "url": "https://raw.githubusercontent.com/WordPress/WordPress/master/wp-admin/includes/plugin.php",
+      "sha256": "74f1fb011f846bad71c15fe86eb8ee63d6a8fbcc60fd3435a4b287b582005b6a"
+    }
+  ],
+  "regression_1_4_0": {
+    "page": "sz-oktabit-settings",
+    "parent": "",
+    "allowed": false,
+    "hook": null
+  },
+  "fixed_1_4_1": {
+    "page": "sz-oktabit-settings",
+    "parent": "social-zeal",
+    "allowed": true,
+    "callback_after_admin_head": true
+  },
+  "cases_passed": 120,
+  "covered": [
+    "Brandshop and Onething packages",
+    "root and www hosts",
+    "admin and subscriber",
+    "hub / overview / settings / logs",
+    "license-blocked domain keeps diagnostic pages accessible to admin only",
+    "only Dashboard and Oktabit visible after admin_head"
+  ],
+  "manual_command": "php tests/admin-access.php /path/to/wordpress/wp-admin/includes/plugin.php /path/to/plugin brandshop.gr sz-oktabit-settings admin"
+}

@@ -1,0 +1,59 @@
+{
+  "protocol_version": 1,
+  "status": "CLIENT IMPLEMENTED; CENTRAL RECEIVER NOT IMPLEMENTED",
+  "endpoint": "https://social-zeal.gr/wp-json/social-zeal/v1/installations/heartbeat",
+  "method": "POST",
+  "content_type": "application/json",
+  "authorization": "Optional Authorization: Bearer <Social-Zeal license key>; never the Oktabit key",
+  "events": [
+    "manual",
+    "heartbeat",
+    "deactivated"
+  ],
+  "request_example": {
+    "protocol_version": 1,
+    "request_id": "fresh-uuid-per-request",
+    "product_id": "sz-oktabit-xml",
+    "plugin_version": "1.1.0",
+    "installation_id": "stable-installation-uuid",
+    "site_instance_id": "sha256(installation_id + \"|\" + site_url_without_trailing_slash)",
+    "site_url": "https://customer.example",
+    "first_site_url": "https://customer.example/",
+    "event": "heartbeat",
+    "plugin_active": true,
+    "reported_at_utc": "ISO-8601 UTC",
+    "installed_at_utc": "ISO-8601 UTC",
+    "xml_product_count": 346,
+    "xml_updated_at_utc": "ISO-8601 UTC"
+  },
+  "response_example": {
+    "protocol_version": 1,
+    "request_id": "echo exact request ID",
+    "product_id": "sz-oktabit-xml",
+    "site_instance_id": "echo exact request site instance ID",
+    "registered": true,
+    "license_status": "pending",
+    "licensed_site_url": "https://customer.example"
+  },
+  "license_status_values": [
+    "unconfigured",
+    "pending",
+    "active",
+    "expired",
+    "revoked",
+    "domain_mismatch"
+  ],
+  "receiver_requirements": [
+    "Validate strict schema, sizes and event values; authenticate license when present; do not trust arbitrary submitted identifiers.",
+    "Do not treat the claimed site_url as verified domain ownership. Add an appropriate domain verification / approval process on the server before confirming license validity.",
+    "Treat unlicensed reports as pending/unverified; do not grant commercial access merely because a report was received.",
+    "Rate-limit requests and make processing idempotent. Use server receipt time as authoritative last_seen; do not rely on caller clock.",
+    "Store installations by product and site instance, retaining original installation UUID to correlate clones/migrations.",
+    "Never log Authorization or customer credentials; record status, not secrets.",
+    "Return matched request_id/product/site_instance; return licensed_site_url only from the server-authorized license record.",
+    "Missing/disabled endpoint returns 404/503; rejected authorization returns appropriate HTTP 401/403. No redirects.",
+    "Last heartbeat reports connectivity, not proof of continuous plugin activity; missing heartbeat is not proof of uninstall."
+  ],
+  "client_policy": "Reporting is opt-in, daily via WP-Cron, manual button and best-effort deactivation. No license enforcement or XML blocking in this build.",
+  "encoding_status": "No Encoder available; source files remain clear in this private archive."
+}

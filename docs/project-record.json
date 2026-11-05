@@ -1,0 +1,289 @@
+{
+  "record_schema": "social-zeal.plugin-project/0.1",
+  "record_version": "1.3.1",
+  "record_date": "2026-11-03",
+  "timezone": "Europe/Athens",
+  "description": "Ιδιωτικός καθαρός κώδικας 1.3.0 με σταθερό φυσικό XML και 10 προηγούμενες εκδόσεις. Η υπογεγραμμένη άδεια onething.gr/www διατηρείται· το production encoding εκκρεμεί.",
+  "implementation_status": {
+    "api_test": "completed",
+    "wordpress_plugin": "implemented_local_checks_passed_not_installed_on_customer_wordpress",
+    "central_panel": "not_built",
+    "central_installation_registry": "not_built",
+    "git_repository": "local_repository_archived_with_delivery",
+    "connection_client": "implemented_and_tested_with_simulated_receiver",
+    "encoded_customer_package": "not_created_missing_licensed_encoder",
+    "local_license_verifier": "implemented_and_tested_in_clear_master"
+  },
+  "product": {
+    "summary": "Περιοδική λήψη και αποθήκευση XML καταλόγου Oktabit με ρυθμιζόμενη συχνότητα και ιστορικό ενημερώσεων.",
+    "output_filename": "oktabit.xml",
+    "name": "Social-Zeal Oktabit XML",
+    "product_id": "sz-oktabit-xml",
+    "initial_version": "1.0.0",
+    "source_version": "1.4.1"
+  },
+  "credits": {
+    "brand": "Social-Zeal",
+    "proposed_author_display_name": "SOCIAL-ZEAL.GR",
+    "brand_website": "https://social-zeal.gr",
+    "support_domain_as_last_dictated": "social-zeal.gr",
+    "support_url_status": "confirmed_by_user",
+    "personal_author_credit": null,
+    "support_email": null,
+    "proposed_footer": "Developed by SOCIAL-ZEAL.GR",
+    "logo": {
+      "owner_brand": "Social-Zeal",
+      "asset_status": "awaiting_asset",
+      "recommended_delivery": "bundle_inside_plugin",
+      "external_hosting_required": false
+    },
+    "product_page_url": null,
+    "code_license": "GPL-2.0-or-later",
+    "service_terms_url": null,
+    "support_url": "https://social-zeal.gr",
+    "source_encoding": "Private clear master; protected production output pending"
+  },
+  "api": {
+    "supplier": "Oktabit",
+    "endpoint": "https://www.oktabit.gr/api/data/?format=xml",
+    "http_method": "GET",
+    "authentication": "Authorization: Token <customer-supplied-token>",
+    "credential_in_this_record": false,
+    "credential_in_distributed_source": false,
+    "rate_limits": "not_confirmed",
+    "observed_test_result": {
+      "description": "Στιγμιότυπο της επιτυχούς δοκιμής στη συγκεκριμένη συνομιλία, όχι ζωντανή μέτρηση.",
+      "http_status": 200,
+      "content_type": "application/xml",
+      "valid_xml": true,
+      "size_bytes": 2148524,
+      "root_element": "root",
+      "product_element": "item",
+      "product_count": 346,
+      "download_seconds": 25.84,
+      "saved_xml_library_file_id": "libfile_b0698f3a6ee081919c70b6e0bb379958"
+    },
+    "local_storage": "Physical file in WordPress uploads: xmls_oktabit/oktabit.xml. Legacy database snapshot retained for upgrade only; new XML bodies not written to the database."
+  },
+  "requested_admin": {
+    "separate_wordpress_menu": true,
+    "pages": {
+      "overview": {
+        "title": "Επισκόπηση",
+        "active_api_key_display": "Πρώτοι και τελευταίοι 4–5 χαρακτήρες, με αστερίσκους στο ενδιάμεσο."
+      },
+      "settings": {
+        "title": "Ρυθμίσεις",
+        "api_key_replacement": true,
+        "schedule_unit": "minutes",
+        "custom_positive_integer_interval": true,
+        "example_intervals": [
+          1,
+          2,
+          5
+        ],
+        "empty_interval_behavior": "Δεν επιτρέπεται ενεργοποίηση προγραμματισμού χωρίς διάστημα. Σε χειροκίνητη λειτουργία επανέρχεται στην προεπιλογή 720.",
+        "default_interval_minutes": 720,
+        "recommended_interval": "12 ώρες = 720 λεπτά, σύμφωνα με την οδηγία του χρήστη",
+        "schedule_enabled_by_default": false
+      },
+      "logs": {
+        "title": "Ιστορικό & Logs",
+        "pagination_sizes": [
+          10,
+          20,
+          50,
+          100
+        ],
+        "default_page_size": 20,
+        "remember_page_size_per_admin": true,
+        "default_retention_days": 30,
+        "default_max_entries": 10000,
+        "statistics": [
+          "Σύνολο διατηρούμενων εγγραφών",
+          "Επιτυχείς ενημερώσεις",
+          "Αποτυχημένες ενημερώσεις",
+          "Παραλείψεις"
+        ],
+        "history_columns": [
+          "Ημερομηνία και ώρα",
+          "Αρχείο",
+          "Σύνολο προϊόντων",
+          "Προστέθηκαν",
+          "Αφαιρέθηκαν",
+          "Άλλαξαν",
+          "Διάρκεια",
+          "Αποτέλεσμα"
+        ]
+      }
+    },
+    "top_level_menu": "SOCIAL-ZEAL.GR",
+    "parent_slug": "social-zeal",
+    "visible_submenus": [
+      "Dashboard",
+      "Oktabit"
+    ],
+    "oktabit_navigation": {
+      "type": "dashboard_tabs",
+      "tabs": [
+        "Επισκόπηση",
+        "Ρυθμίσεις",
+        "Ιστορικό & Logs"
+      ],
+      "legacy_page_slugs_preserved": true
+    }
+  },
+  "proposed_reliability_features": [
+    "Διατήρηση τελευταίου έγκυρου XML όταν αποτύχει η λήψη ή η επικύρωση.",
+    "Αποτροπή επικαλυπτόμενων εκτελέσεων.",
+    "Κουμπιά δοκιμής σύνδεσης, χειροκίνητης ενημέρωσης και λήψης XML.",
+    "Σύγκριση με το προηγούμενο επιτυχές στιγμιότυπο και έλεγχος μοναδικότητας product_code.",
+    "Καταγραφή μεταβολών προϊόντων, επιτυχιών και αποτυχιών χωρίς διαπιστευτήρια.",
+    "Σταθερός σύνδεσμος προς το τελευταίο αποθηκευμένο XML και καθορισμός προστασίας πρόσβασης.",
+    "Δυνατότητα ενεργοποίησης των προγραμματισμένων εργασιών από πραγματικό cron στον server."
+  ],
+  "installation_tracking": {
+    "initial_policy": "Καταγραφή εγκαταστάσεων χωρίς επιβολή άδειας στον έμπιστο πελάτη.",
+    "requires_minimal_central_receiver_for_central_visibility": true,
+    "proposed_events": [
+      "activation",
+      "periodic_heartbeat",
+      "domain_change_detected",
+      "best_effort_deactivation"
+    ],
+    "proposed_fields": [
+      "product_id",
+      "installation_id",
+      "customer_reference",
+      "site_url",
+      "plugin_version",
+      "first_seen_at",
+      "last_seen_at",
+      "reported_status"
+    ],
+    "proposed_heartbeat_interval_hours": 24,
+    "disclosure": "Ο διαχειριστής του πελάτη ενημερώνεται για τα στοιχεία εγκατάστασης που αποστέλλονται και τον σκοπό τους.",
+    "exclude_from_inventory_payload": [
+      "Oktabit API key",
+      "XML contents",
+      "wholesale prices",
+      "WordPress credentials"
+    ],
+    "limitation": "Το μητρώο δείχνει τις εγκαταστάσεις που επικοινωνούν με την υπηρεσία και την τελευταία επικοινωνία τους. Δεν εγγυάται τον εντοπισμό αντιγράφων με αφαιρεμένο μηχανισμό επικοινωνίας.",
+    "implemented_in_1_0_0": [
+      "Local installation UUID",
+      "Original and current URL",
+      "Activation timestamp",
+      "Manual JSON export",
+      "Local warning on URL change"
+    ],
+    "not_implemented_in_1_0_0": [
+      "Central receiver",
+      "Automatic heartbeat",
+      "Remote license enforcement",
+      "Domain ownership verification"
+    ],
+    "implemented_in_1_1_0": [
+      "Explicit opt-in reporting",
+      "Daily heartbeat via WordPress cron",
+      "Manual connection button",
+      "Best-effort deactivation report",
+      "Stable Social-Zeal receiver URL",
+      "Optional separate license key",
+      "Strict response validation; registration and licensing shown separately"
+    ],
+    "not_implemented_in_1_1_0": [
+      "Central receiver / panel",
+      "Server-side domain proof",
+      "License enforcement",
+      "Production encoding"
+    ],
+    "not_implemented_in_1_2_0": [
+      "Central receiver/panel",
+      "Server-side domain proof",
+      "Central revocation",
+      "Production encoding"
+    ]
+  },
+  "future_central_panel": {
+    "host": "social-zeal.gr",
+    "platform": "WordPress",
+    "first_supported_product": "sz-oktabit-xml",
+    "sections": [
+      "Προϊόντα",
+      "Εκδόσεις και αρχεία παράδοσης",
+      "Πελάτες",
+      "Εγκαταστάσεις",
+      "Συμβάντα",
+      "Άδειες χρήσης σε επόμενη φάση"
+    ],
+    "future_domain_licensing": "Προετοιμασία συσχέτισης πελάτη, προϊόντος, domain και εγκατάστασης. Η πρώτη έκδοση δεν απαιτεί εμπορική ενεργοποίηση."
+  },
+  "archive_plan": {
+    "source_history": "Ιδιωτικό Git repository ανά plugin με commits και tags εκδόσεων.",
+    "release_archive": "Εγκαταστάσιμα ZIP, changelog, οδηγίες και αρχείο προδιαγραφής ανά έκδοση.",
+    "release_identity": "Σύνδεση έκδοσης με commit και SHA-256 του τελικού ZIP.",
+    "central_catalog": "Το πάνελ θα συνδέει προϊόντα, εκδόσεις, πελάτες και εγκαταστάσεις.",
+    "exclude_from_source_control": "API keys, μυστικά αδειών, προσωπικά στοιχεία πελατών και παραγόμενα XML."
+  },
+  "pending_details": [
+    "Παραλαβή λογοτύπου Social-Zeal.",
+    "Δυνατότητα μελλοντικής αλλαγής εμπορικού ονόματος και γραφής δημιουργού.",
+    "Προαιρετική προσωπική αναφορά και email υποστήριξης.",
+    "Διεύθυνση και τρόπος εγγραφής στο μελλοντικό κεντρικό μητρώο."
+  ],
+  "local_license": {
+    "domains": [
+      "onething.gr",
+      "www.onething.gr"
+    ],
+    "format": "RSA-3072 / SHA-256 signed JSON",
+    "verifier": "license.php",
+    "document": "license.json",
+    "expires_at": null,
+    "expiry_policy": "Initial trusted-client issuance has no expiry; change requires newly signed license",
+    "private_key_location": "Separate owner-only archive; outside Git and plugin"
+  },
+  "target_environment": {
+    "php": "8.3",
+    "ioncube_loader": "enabled per user; exact version and target execution not tested",
+    "encoder": "not_available"
+  },
+  "xml_publication": {
+    "direct_url_for_standard_onething_installation": "https://onething.gr/wp-content/uploads/xmls_oktabit/oktabit.xml",
+    "use_wordpress_upload_base": true,
+    "public_without_token": true,
+    "previous_versions_retained": 10,
+    "current_file_additional_to_history": true,
+    "atomic_same_directory_rename": true,
+    "cache_exclusion_required_at_hosting": "The stable XML path should not be served as stale content by cache/CDN",
+    "static_files_remain_available_without_active_plugin": true,
+    "separate_from_log_retention": true
+  },
+  "fixes_1_3_1": [
+    "Admin menu registered before license/runtime loading",
+    "Diagnostic page remains accessible on license failure",
+    "Separate checks for domain, host, clock and required files",
+    "Initialize missing settings/identity after earlier blocked activation"
+  ],
+  "fixes_1_4_0": [
+    "Shared Social-Zeal menu and local module dashboard",
+    "Oktabit dashboard tabs; settings/logs URLs remain registered but sidebar only shows Oktabit",
+    "Diagnostics and shared hub remain accessible when runtime is blocked",
+    "Preserve per-domain licenses, settings, data and existing XML URLs"
+  ],
+  "customer_domains": {
+    "onething": [
+      "onething.gr",
+      "www.onething.gr"
+    ],
+    "brandshop": [
+      "brandshop.gr",
+      "www.brandshop.gr"
+    ]
+  },
+  "fixes_1_4_1": [
+    "Defer hiding settings/log submenu entries until admin_head, after WordPress authorization and page hook resolution",
+    "Real WordPress access/hook regression coverage for admins and subscribers on every route"
+  ]
+}

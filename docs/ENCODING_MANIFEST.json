@@ -1,0 +1,51 @@
+{
+  "product_id": "sz-oktabit-xml",
+  "source_version": "1.4.1",
+  "production_package_created": false,
+  "encoding_status": "blocked_missing_licensed_encoder",
+  "keep_private": [
+    "Entire Git history",
+    "Master source",
+    "tests",
+    "docs"
+  ],
+  "public_entry": "sz-oktabit-xml.php",
+  "encode_files": [
+    "protected-runtime.php",
+    "license.php",
+    "includes-connection.php",
+    "includes-catalog.php",
+    "includes-files.php"
+  ],
+  "copy_assets": [
+    "assets/admin.css",
+    "assets/admin.js",
+    "readme.txt",
+    "LICENSE.txt",
+    "uninstall.php",
+    "license.json",
+    "includes-admin.php"
+  ],
+  "requirements": [
+    "Licensed production Encoder",
+    "Target web PHP version and platform",
+    "Compatible target ionCube Loader",
+    "CLI PHP/Loader compatibility if WP-CLI cron is used"
+  ],
+  "validation_before_delivery": [
+    "Preserve WordPress plugin header in clear bootstrap",
+    "Add friendly loader availability check before requiring encoded runtime",
+    "Configure encoding/include protection so critical runtime and connection module cannot be independently replaced",
+    "Avoid embedding encoder secrets or a shared decryption key in the plugin",
+    "Do not use evaluation builds with expiring encoded files for production",
+    "Verify actual files are encoded using Loader API",
+    "Test activation, update from 1.0.0, saved data retention, XML generation, scheduled and manual reports, and deactivation on the target PHP runtime"
+  ],
+  "target_php": "8.3",
+  "target_loader": "User confirms ionCube enabled; exact version and execution compatibility not inspected",
+  "signed_license_domains": [
+    "onething.gr",
+    "www.onething.gr"
+  ],
+  "private_signing_key_in_package": false
+}

@@ -1,0 +1,9 @@
+.env
+.env.*
+**/license.json
+licenses/*.json
+private/*private*.pem
+*.key
+build/
+dist/
+*.zip

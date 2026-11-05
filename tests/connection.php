@@ -1,0 +1,91 @@
+<?php
+ob_start();
+require __DIR__ . '/integration.php';
+ob_end_clean();
+function untrailingslashit($v) { return rtrim($v, '/\\'); }
+function wp_remote_retrieve_body($r) { return $r['body'] ?? ''; }
+$events = array();
+function wp_next_scheduled($hook) { return $GLOBALS['events'][$hook]['at'] ?? false; }
+function wp_schedule_event($at, $interval, $hook) { $GLOBALS['events'][$hook] = array('at' => $at, 'interval' => $interval); return true; }
+function wp_clear_scheduled_hook($hook) { unset($GLOBALS['events'][$hook]); }
+$registry_mode = 'success';
+$registry_calls = array();
+function wp_safe_remote_post($url, $args) {
+    global $registry_mode, $registry_calls;
+    $registry_calls[] = array('url' => $url, 'args' => $args);
+    if ($registry_mode === 'network') return new WP_Error('network', 'simulated failure');
+    if (is_int($registry_mode)) return array('response' => array('code' => $registry_mode), 'body' => '{}');
+    $p = json_decode($args['body'], true);
+    $d = array('protocol_version' => 1, 'request_id' => $p['request_id'], 'product_id' => $p['product_id'], 'site_instance_id' => $p['site_instance_id'], 'registered' => true, 'license_status' => 'active', 'licensed_site_url' => $p['site_url']);
+    if ($registry_mode === 'wrong_request') $d['request_id'] = 'replayed';
+    if ($registry_mode === 'wrong_product') $d['product_id'] = 'different-plugin';
+    if ($registry_mode === 'wrong_domain') $d['licensed_site_url'] = 'https://other.example';
+    if ($registry_mode === 'bad_url_type') $d['licensed_site_url'] = array('unexpected');
+    if ($registry_mode === 'expired') $d['license_status'] = 'expired';
+    return array('response' => array('code' => 200), 'body' => $registry_mode === 'html' ? '<html>WordPress home</html>' : json_encode($d));
+}
+$checks = 0;
+update_option(SZ_Oktabit_XML::IDENTITY, array('installation_id' => 'installation-123', 'first_site_url' => home_url('/'), 'installed_at' => time()));
+$settings = SZ_Oktabit_XML::settings();
+$settings['api_key'] = 'supplier-secret-not-to-be-sent';
+update_option(SZ_Oktabit_XML::OPTION, $settings);
+check(SZ_Oktabit_Connection::report()->get_error_code() === 'reporting_disabled', 'Reporting disabled until enabled by admin');
+check(count($registry_calls) === 0, 'Disabled reporting makes no requests');
+SZ_Oktabit_Connection::ensure_schedule();
+check(!wp_next_scheduled(SZ_Oktabit_Connection::CRON), 'Disabled reporting has no scheduled event');
+$settings['registry_enabled'] = 1;
+update_option(SZ_Oktabit_XML::OPTION, $settings);
+SZ_Oktabit_Connection::ensure_schedule();
+check($events[SZ_Oktabit_Connection::CRON]['interval'] === 'daily', 'Enabled reporting schedules a daily heartbeat');
+SZ_Oktabit_Connection::ensure_schedule();
+check(count($events) === 1, 'No duplicate heartbeat events');
+$saved_feed = SZ_Oktabit_Files::current_xml();
+$registry_mode = 404;
+check(SZ_Oktabit_Connection::report()->get_error_code() === 'registry_pending', 'Missing central receiver is pending');
+check(get_option(SZ_Oktabit_Connection::STATE)['license_status'] === 'unknown', 'Missing receiver never validates a license');
+check(SZ_Oktabit_Files::current_xml() === $saved_feed, 'Pending receiver does not affect XML');
+$call = end($registry_calls);
+check($call['url'] === 'https://social-zeal.gr/wp-json/social-zeal/v1/installations/heartbeat', 'Callback only targets agreed Social-Zeal endpoint');
+check($call['args']['redirection'] === 0 && $call['args']['sslverify'], 'Callback disallows redirects and verifies TLS');
+check(strpos(json_encode($call), 'supplier-secret-not-to-be-sent') === false, 'Supplier key excluded from callback');
+check(!isset($call['args']['headers']['Authorization']), 'No authorization header before license configured');
+$registry_mode = 'network';
+check(is_wp_error(SZ_Oktabit_Connection::report()), 'Network outage handled');
+check(SZ_Oktabit_Files::current_xml() === $saved_feed, 'Network outage preserves XML');
+$registry_mode = 'html';
+check(SZ_Oktabit_Connection::report()->get_error_code() === 'registry_protocol', 'HTTP 200 homepage is not successful registration');
+$registry_mode = 'wrong_request';
+check(is_wp_error(SZ_Oktabit_Connection::report()), 'Mismatched/replayed request ID rejected');
+$registry_mode = 'wrong_product';
+check(is_wp_error(SZ_Oktabit_Connection::report()), 'Wrong product response rejected');
+$registry_mode = 'success';
+check(!is_wp_error(SZ_Oktabit_Connection::report()), 'Correct protocol accepted');
+check(get_option(SZ_Oktabit_Connection::STATE)['license_status'] === 'unconfigured', 'Registered without license is distinct from licensed');
+$settings['license_key'] = 'customer-license-123456';
+update_option(SZ_Oktabit_XML::OPTION, $settings);
+check(!is_wp_error(SZ_Oktabit_Connection::report()), 'License response accepted for same URL');
+check(get_option(SZ_Oktabit_Connection::STATE)['license_status'] === 'active', 'Matching URL and configured key recorded as active response');
+$call = end($registry_calls);
+check($call['args']['headers']['Authorization'] === 'Bearer customer-license-123456', 'License is sent in Authorization header');
+check(strpos($call['args']['body'], 'customer-license-123456') === false, 'License excluded from JSON payload');
+$registry_mode = 'wrong_domain';
+SZ_Oktabit_Connection::report();
+check(get_option(SZ_Oktabit_Connection::STATE)['license_status'] === 'domain_mismatch', 'Other licensed URL never treated as active');
+$registry_mode = 'bad_url_type';
+SZ_Oktabit_Connection::report();
+check(get_option(SZ_Oktabit_Connection::STATE)['license_status'] === 'domain_mismatch', 'Malformed licensed URL handled without PHP error');
+$registry_mode = 'expired';
+SZ_Oktabit_Connection::report();
+check(get_option(SZ_Oktabit_Connection::STATE)['license_status'] === 'expired', 'Expired response stored separately');
+$before = SZ_Oktabit_Connection::payload('heartbeat');
+$GLOBALS['test_site'] = 'https://cloned.example';
+$after = SZ_Oktabit_Connection::payload('heartbeat');
+check($before['site_instance_id'] !== $after['site_instance_id'], 'Cloned UUID on another site has a distinct site instance ID');
+check($after['first_site_url'] !== $after['site_url'], 'Original and current site retained');
+$registry_mode = 'success';
+SZ_Oktabit_Connection::stop();
+$payload = json_decode(end($registry_calls)['args']['body'], true);
+check($payload['plugin_active'] === false && $payload['event'] === 'deactivated', 'Deactivation attempts inactive report');
+check(!wp_next_scheduled(SZ_Oktabit_Connection::CRON), 'Deactivation clears heartbeat');
+check(SZ_Oktabit_Files::current_xml() === $saved_feed, 'All callback outcomes leave XML untouched');
+echo 'PASS: ' . $checks . " connection assertions; simulated central receiver.\n";

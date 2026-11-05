@@ -1,0 +1,152 @@
+{
+  "imported_at": "2026-11-05",
+  "version": "1.4.1",
+  "repository": "SOCIAL-ZEAL-GR/wp-connector-oktabit",
+  "previous_main": "1abae466c2b75cb2006fe018f84441cc556eec97",
+  "source_files": [
+    {
+      "path": ".gitignore",
+      "blob_sha": "6dfa1a2abab99a8829086e618869e022af536bee",
+      "size": 25
+    },
+    {
+      "path": "README.txt",
+      "blob_sha": "8b30e382efbdf30e66ed995db30f822dcdbbd689",
+      "size": 5497
+    },
+    {
+      "path": "docs/CONNECTION_PROTOCOL.json",
+      "blob_sha": "6a35c804bedfb83f6ec6fba497e0ba70b0bdde73",
+      "size": 2920
+    },
+    {
+      "path": "docs/CUSTOMER_RELEASES.json",
+      "blob_sha": "1b589bfbb560a3dc81ecfc1360b002ab624ecccf",
+      "size": 899
+    },
+    {
+      "path": "docs/ENCODING_MANIFEST.json",
+      "blob_sha": "a4dbe33250f59c837e794932369542a4e117fd35",
+      "size": 1746
+    },
+    {
+      "path": "docs/VALIDATION.txt",
+      "blob_sha": "771dfdc1a34e29efc0e340468917e87a46e06e5c",
+      "size": 13132
+    },
+    {
+      "path": "docs/WP_ADMIN_ACCESS_VALIDATION.json",
+      "blob_sha": "adc2c046eaab1fb2e84b3d2620ca5f52ff783beb",
+      "size": 1578
+    },
+    {
+      "path": "docs/project-record.json",
+      "blob_sha": "dd4e477ebcbacf17506473a93001e26e741bed11",
+      "size": 12969
+    },
+    {
+      "path": "src/sz-oktabit-xml/LICENSE.txt",
+      "blob_sha": "9efa6fbc962836e243e20f7f23db062e2c077d28",
+      "size": 17984
+    },
+    {
+      "path": "src/sz-oktabit-xml/assets/admin.css",
+      "blob_sha": "43181df3f8db2e21451694e20faac5f4b24ce7cb",
+      "size": 3455
+    },
+    {
+      "path": "src/sz-oktabit-xml/assets/admin.js",
+      "blob_sha": "c1663de6acaaefe4fe764612c5b22c5310e3ec2a",
+      "size": 3332
+    },
+    {
+      "path": "src/sz-oktabit-xml/includes-admin.php",
+      "blob_sha": "ac67f7f60926760ea86d9b96e269057d0ee79a28",
+      "size": 2933
+    },
+    {
+      "path": "src/sz-oktabit-xml/includes-catalog.php",
+      "blob_sha": "362f45cca16d6680ab9f990055cc025ecd65b0c1",
+      "size": 3956
+    },
+    {
+      "path": "src/sz-oktabit-xml/includes-connection.php",
+      "blob_sha": "125658c47aed63cd146de55293e16c7d0832bc52",
+      "size": 11753
+    },
+    {
+      "path": "src/sz-oktabit-xml/includes-files.php",
+      "blob_sha": "67c365f987ee2685453042c933630c2addfa0a05",
+      "size": 6714
+    },
+    {
+      "path": "src/sz-oktabit-xml/license.php",
+      "blob_sha": "ebfd81db8365a481236274e3dc627dfa6449db5d",
+      "size": 5654
+    },
+    {
+      "path": "src/sz-oktabit-xml/protected-runtime.php",
+      "blob_sha": "db3e7c82ce4875cdee9e934fc6244842beaf3c11",
+      "size": 43103
+    },
+    {
+      "path": "src/sz-oktabit-xml/readme.txt",
+      "blob_sha": "d8e3485921cdba7a3204d764afe27aa15d31415d",
+      "size": 21174
+    },
+    {
+      "path": "src/sz-oktabit-xml/sz-oktabit-xml.php",
+      "blob_sha": "c5a08e7db2989a37a0a2580358478770086be8a4",
+      "size": 11041
+    },
+    {
+      "path": "src/sz-oktabit-xml/uninstall.php",
+      "blob_sha": "2e5900e5826c372f59f061e82a427bd3018dbec8",
+      "size": 1567
+    },
+    {
+      "path": "tests/admin-access.php",
+      "blob_sha": "1522ad2c5d27c1e8158cc46634013b9a2332db36",
+      "size": 2532
+    },
+    {
+      "path": "tests/bootstrap.py",
+      "blob_sha": "360e459dcc4b91927266fdd4e0d0a1aadec0aff0",
+      "size": 6478
+    },
+    {
+      "path": "tests/connection.php",
+      "blob_sha": "688e7503e6f0e1e2f89bde7307d1506faa090695",
+      "size": 6694
+    },
+    {
+      "path": "tests/files.php",
+      "blob_sha": "bb12ee10dccb42721c89669912393d07c3e6b6e0",
+      "size": 2590
+    },
+    {
+      "path": "tests/integration.php",
+      "blob_sha": "8227f9bafd09c8960f23fccbdb04509bb2b6cebc",
+      "size": 12687
+    },
+    {
+      "path": "tests/license.php",
+      "blob_sha": "585733824a515567232d84d876a6e55525ea6b26",
+      "size": 3208
+    },
+    {
+      "path": "tests/render-admin.php",
+      "blob_sha": "dbcccbe94e230b1228825c492444de8063cd1ae9",
+      "size": 8733
+    },
+    {
+      "path": "tools/issue-license.php",
+      "blob_sha": "cbcf27d1967d8f9b098b3f09be0a6798717071ef",
+      "size": 3432
+    }
+  ],
+  "excluded": [
+    "src/sz-oktabit-xml/license.json"
+  ],
+  "validation": "Every imported source blob SHA checked against the package; no deployment or new runtime test implied."
+}

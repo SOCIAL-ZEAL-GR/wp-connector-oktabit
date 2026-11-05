@@ -1,0 +1,32 @@
+{
+  "releases": [
+    {
+      "customer": "brandshop",
+      "domains": [
+        "brandshop.gr",
+        "www.brandshop.gr"
+      ],
+      "file": "sz-oktabit-xml-1.4.1-brandshop.zip",
+      "version": "1.4.1",
+      "sha256": "3afab22462ef644cb95714e0befaf2d8a0e79304358aeb288a95938e488f88cc",
+      "bytes": 40813,
+      "existing_license_preserved": true,
+      "license_id": "SZ-OKT-EC537019303CD830"
+    },
+    {
+      "customer": "onething",
+      "domains": [
+        "onething.gr",
+        "www.onething.gr"
+      ],
+      "file": "sz-oktabit-xml-1.4.1-onething.zip",
+      "version": "1.4.1",
+      "sha256": "aeec121bce3b2c93cbfd941eb4bc1c387922cb22cebf6e52f297a6b24f79e9aa",
+      "bytes": 40802,
+      "existing_license_preserved": true,
+      "license_id": "SZ-OKT-2B854934813D011A"
+    }
+  ],
+  "encoding": "clear PHP; ionCube encoding pending",
+  "live_installation_tested": false
+}
